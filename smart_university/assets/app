@@ -1,1 +1,13 @@
 
+document.addEventListener('DOMContentLoaded', () => {
+  const role = document.getElementById('role');
+  const programme = document.getElementById('programme-field');
+  const level = document.getElementById('level-field');
+  function updateRoleFields() {
+    if (!role || !programme || !level) return;
+    const isStudent = role.value === 'student';
+    programme.style.display = isStudent ? 'block' : 'none';
+    level.style.display = isStudent ? 'block' : 'none';
+  }
+  if (role) { role.addEventListener('change', updateRoleFields); updateRoleFields(); }
+});
